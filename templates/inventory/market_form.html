@@ -1,0 +1,22 @@
+<!-- templates/inventory/market_form.html -->
+{% extends "base.html" %}
+
+{% block title %}Add Market | Market Price Tracker{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Add Market</h1>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+        <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Save Market</button>
+    <a href="{% url 'inventory:record_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

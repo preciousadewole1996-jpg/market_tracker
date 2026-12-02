@@ -1,0 +1,16 @@
+/* Custom styles for accessibility and layout polish */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 1050;
+    padding: 0.5rem 1rem;
+    background-color: #0d6efd;
+    color: #ffffff;
+    border-radius: 0.25rem;
+}

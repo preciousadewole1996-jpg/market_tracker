@@ -1,0 +1,14 @@
+<!-- templates/inventory/record_confirm_delete.html -->
+{% extends "base.html" %}
+
+{% block title %}Delete {{ record.item_name }} | Market Price Tracker{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Confirm Deletion</h1>
+<p>Delete <strong>{{ record.item_name }}</strong> from <strong>{{ record.market.name }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'inventory:record_detail' record.pk %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

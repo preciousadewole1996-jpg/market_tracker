@@ -1,0 +1,70 @@
+<!-- templates/inventory/record_list.html -->
+{% extends "base.html" %}
+
+{% block title %}Records | Market Price Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-1">Commodity Price Records</h1>
+        <p class="text-muted mb-0">
+            {{ records|length }} record(s)
+            {% if average_price %}&bull; Average price: {{ average_price|floatformat:2 }}{% endif %}
+        </p>
+    </div>
+    <a href="{% url 'inventory:record_create' %}" class="btn btn-primary">+ New Record</a>
+</div>
+
+<form method="get" class="row g-2 mb-4" aria-label="Search and filter records">
+    <div class="col-md-6">
+        <label for="q-input" class="visually-hidden">Search</label>
+        <input id="q-input" type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search item, market, or notes...">
+    </div>
+    <div class="col-md-4">
+        <label for="market-select" class="visually-hidden">Market</label>
+        <select id="market-select" name="market" class="form-select">
+            <option value="">All Markets</option>
+            {% for market in markets %}
+                <option value="{{ market.id }}" {% if selected_market == market.id|stringformat:"s" %}selected{% endif %}>{{ market.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-secondary">Filter</button>
+    </div>
+</form>
+
+{% if records %}
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">Market</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Date</th>
+                    <th scope="col" class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td><a href="{% url 'inventory:record_detail' record.pk %}">{{ record.item_name }}</a></td>
+                        <td>{{ record.market.name }}</td>
+                        <td>{{ record.unit }}</td>
+                        <td>{{ record.price|floatformat:2 }}</td>
+                        <td>{{ record.recorded_date }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'inventory:record_update' record.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="{% url 'inventory:record_delete' record.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">No matching records found.</div>
+{% endif %}
+{% endblock %}
